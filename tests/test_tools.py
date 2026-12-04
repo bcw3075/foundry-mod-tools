@@ -610,7 +610,7 @@ class TestTightening(Base):
         self.assertEqual(code, 0, out)
         self.assertIn("An update merges objects into what's stored", out)
         self.assertIn("Embedded collections", out)
-        self.assertIn("2 item(s) name", out)
+        self.assertRegex(out, r"\b\d+ item\(s\) name")   # the count grows as traps are filed (a third bullet names ForcedReplacement since 2026-11-28)
         self.assertNotIn("Tile x/y is the centre", out)
         code, out = run(self.repo, "guide", "traps", "--section", "9")
         self.assertIn("filter: blur()", out)
