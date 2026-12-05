@@ -142,6 +142,8 @@ Also: a shared check is listed once even when it's shared with several touched f
 2. `doccheck` clean: every backticked name in the docs exists in the repo; every code file is owned
    by exactly one feature, or is function-owned with every top-level function owned by exactly one
    feature; check ids unique; the feature index in DEVELOPING.md is the generated one.
+   A code span longer than about 80 characters breaks doccheck's backtick pairing, so later names in
+   that paragraph read as unknown (2026-12-05, Recall Knowledge 0.1.0): keep backticked names short.
 3. The privacy scan clean. It fails closed without `.private-words`.
 4. The unit tests pass (`tests` in the config).
 5. Every changed code path is owned.
