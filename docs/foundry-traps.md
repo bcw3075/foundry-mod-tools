@@ -223,6 +223,8 @@ let v; for (let i=0;i<14;i++){await new Promise(r=>setTimeout(r,2000)); v=(await
 - **PF2e HUD's Recall Knowledge d20 shows only on hover** (2.57.1, seen 2026-12-05): in the token sidebar's skills list each skill's `[data-action="roll-statistic-action"][data-key="recall-knowledge"]` control has zero size until its row is hovered (a click on the name opens its description instead), and the button carries no actor uuid: take the character from the controlled token.
 - **A token HUD button with a `data-action` the HUD doesn't know** (14.370): TokenHUD is an ApplicationV2 form whose clicks go to `data-action` handlers; give an added button a class and its own listener, no `data-action`. Its columns are `.col.left`, `.col.middle`, `.col.right`.
 
+- **PF2e's Administer First Aid card carries no DC** (8.7.2, seen live 2026-12-06, Conditions Manager 0.13.1): `game.pf2e.actions.get("administer-first-aid").use({ actors, variant: "stabilize" | "stop-bleeding" })` posts a `skill-check` card with options `action:administer-first-aid` and `action:administer-first-aid:<variant>`, `context.dc` null and no outcome. Work the DC out yourself (stabilize: 5 + the recovery check DC, which is `system.attributes.dying.recoveryDC` (10) + dying; stop bleeding: the bleed effect's DC) and the degree from the roll.
+
 ## 9. Canvas and performance lessons
 - Chrome defers canvas drawing; per-stage timings land at the next flush. Time a stage with `ctx.getImageData(0,0,1,1)` after it.
 - `filter: blur()` on a big canvas costs a whole-canvas pass per call: blur on a small scratch canvas and composite (38 s → 0.5 s).
