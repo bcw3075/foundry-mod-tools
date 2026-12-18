@@ -71,16 +71,6 @@ class Gate:
             self.lines.append("  FAIL private words:\n" + "\n".join(f"         - {r}:{i}: {w}" for r, i, w in hits))
             raise c.Fail(f"privacy scan found {len(hits)} hit(s)")
         self.ok("privacy scan clean")
-        # 4 unit tests
-        if cfg.get("tests"):
-            r = subprocess.run(cfg["tests"], shell=True, cwd=root, capture_output=True, text=True)
-            if r.returncode != 0:
-                tail = (r.stdout + r.stderr).strip().split("\n")[-15:]
-                self.lines.append("  FAIL unit tests:\n" + "\n".join(f"         {t}" for t in tail))
-                raise c.Fail(f"unit tests failed (`{cfg['tests']}`)")
-            self.ok(f"unit tests passed (`{cfg['tests']}`)")
-        else:
-            self.lines.append("  note no `tests` command configured")
         # 5 mapping
         feats = c.load_features(root, cfg)
         own = c.Ownership(root, cfg, feats)
@@ -247,6 +237,17 @@ class Gate:
         if owed:
             self.lines.append(f"  note {len(owed)} lesson(s) still owed: `guide finish` refuses until they are filed")
         self.ok("every lesson names its home")
+        # 4 unit tests, run last: they are the slowest step (2026-12-18, Map Generator 0.9.0: a 30-minute suite passed three times
+        # before the gate refused for a feature doc and three record lines it could have named in seconds)
+        if cfg.get("tests"):
+            r = subprocess.run(cfg["tests"], shell=True, cwd=root, capture_output=True, text=True)
+            if r.returncode != 0:
+                tail = (r.stdout + r.stderr).strip().split("\n")[-15:]
+                self.lines.append("  FAIL unit tests:\n" + "\n".join(f"         {t}" for t in tail))
+                raise c.Fail(f"unit tests failed (`{cfg['tests']}`)")
+            self.ok(f"unit tests passed (`{cfg['tests']}`)")
+        else:
+            self.lines.append("  note no `tests` command configured")
 
     def record_listed_features(self, body, feats):
         out = set()
