@@ -325,3 +325,4 @@ let v; for (let i=0;i<14;i++){await new Promise(r=>setTimeout(r,2000)); v=(await
 - Precompute fields (slope, distance) instead of sampling noise repeatedly per pixel; cache per-map seed points.
 - Avoid per-pixel random noise for texture (reads as TV static); build texture from shapes. Know your noise table's feature size (Lythara's `tbl`: ~23 units per feature, so `tbl(x * 23 / F)` gives F-unit features).
 - Always look at a whole output scaled down and a close crop.
+- three.js (2026-12-22, Map Generator): a `CanvasTexture` made per mesh is sent to the graphics card per mesh, very slow with a big canvas. Make it once and give each mesh `base.clone()` with its own `repeat` and `offset`: clones share the one uploaded picture.
