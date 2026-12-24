@@ -331,6 +331,10 @@ let v; for (let i=0;i<14;i++){await new Promise(r=>setTimeout(r,2000)); v=(await
 - **PF2e's damage-taken card says less than it seems (PF2e 8.7.2, seen 2026-12-22).** Its roll options hold only the item's base damage type, not what the roll dealt; `appliedDamage`'s HP update stops at 0 (the killing blow's real amount is only in the card's sentence); a blow brought to nothing by an immunity has no `appliedDamage` at all, so the creature comes from the speaker; the weaknesses and resistances applied are in `data-applications` on a GM-only span, as labels. The types that landed are in the damage roll's own card before it (same `origin.uuid`).
 - **PF2e Visioner answers "observed" for every pair on a scene with token vision off (8.15.7, seen 2026-12-22).** `setVisibility` writes its flags and returns true, and `getVisibility` and `getPerceptionProfile` still say observed (`isSceneTokenVisionDisabled`). Test anything that asks Visioner on a scene with token vision on.
 
+- **An object written to a flag must not be keyed by sentences or other free text** (2026-12-23): Foundry reads a dot in a key as a path, so `{ "Too far. Pick a nearer one.": 3 }` can come back as nested pieces. Keep such an object as a list, or store it as `JSON.stringify` text.
+- **PF2e logs "Failed to parse damage formula" (once with "" and once with "{}") every time a damage roll is doubled or halved with `roll.alter(2, 0)`** (PF2e 8.7.2, seen live 2026-12-23): the total is right and it is no fault of the module; a check that fails on console errors must leave it out.
+- **A spell's damage card says "(Hit)" on a critical hit** (PF2e 8.7.2, 2026-12-23): the roll is a hit's and is doubled as it is applied (the card's x2 button, or `alter(2, 0)`), unlike a Strike's critical card, whose total is already doubled.
+
 ## 9. Canvas and performance lessons
 - Chrome defers canvas drawing; per-stage timings land at the next flush. Time a stage with `ctx.getImageData(0,0,1,1)` after it.
 - `filter: blur()` on a big canvas costs a whole-canvas pass per call: blur on a small scratch canvas and composite (38 s → 0.5 s).
