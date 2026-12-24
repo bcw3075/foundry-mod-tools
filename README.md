@@ -138,7 +138,7 @@ so deleting it can't switch the rules off.
 Also: a shared check is listed once even when it's shared with several touched features.
 
 ## What the gate requires
-1. A change record for the manifest's version, and the version bumped since the record's base.
+1. A change record for the manifest's version, and the version bumped since the record's base. Run `guide start` before a finished branch is merged into `main`: the base is the commit it stands on, so after the merge the gate sees no code change, asks for no checks and lets the release through. If it already happened, put the last release's commit in the record's `base:` line (2026-12-24).
 2. `doccheck` clean: every backticked name in the docs exists in the repo; every code file is owned
    by exactly one feature, or is function-owned with every top-level function owned by exactly one
    feature; check ids unique; the feature index in DEVELOPING.md is the generated one.
