@@ -65,6 +65,10 @@ with a test that fails on the old code.
 
 **When a close-out pass is due, the gate refuses even the test build until at least 3 items are closed:** run the close-out's live tests on the version already installed first, then build. Work on `main` directly; a working branch is left for the end-of-project cleanup (Claude can't delete branches).
 
+**Before every push, on any branch, run the module's tests and `doccheck.py`** (2026-12-28): the module repos
+run both on GitHub for each push, work in progress too, and every failed run sends Rhea an email. A new file
+needs its feature doc in the same push. Gather small commits into few pushes.
+
 ## The tightening (protocol 2, agreed with Rhea 2026-11-08)
 Records made from the template since then carry `protocol: 2` and get these rules. Set `protocol2From`
 in `.modtools.json` to the first version under them: the gate then refuses a record without the line,
